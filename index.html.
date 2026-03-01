@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Sehajpreet Chouhan | TECH GURU CANADA</title>
+    <meta name="description" content="Official site of Sehajpreet Chouhan, an 11-year-old tech enthusiast and Apple collector from Canada.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --apple-bg: #ffffff;
+            --apple-secondary: #f5f5f7;
+            --apple-text: #1d1d1f;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--apple-bg);
+            color: var(--apple-text);
+            scroll-behavior: smooth;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+
+        .bento-card {
+            background: var(--apple-secondary);
+            border-radius: 28px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            height: 100%;
+        }
+
+        .bento-card:hover {
+            transform: scale(1.015);
+            background: #ffffff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        #mobile-menu {
+            transform: translateY(-100%);
+            transition: transform 0.4s ease-in-out;
+        }
+        #mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        .device-badge {
+            background: rgba(0, 113, 227, 0.1);
+            color: #0071e3;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .profile-gradient {
+            background: linear-gradient(135deg, #0071e3 0%, #00d4ff 100%);
+        }
+
+        .yt-button {
+            background-color: #FF0000;
+            transition: all 0.3s ease;
+        }
+        .yt-button:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .collection-banner {
+            background: linear-gradient(to right, #111, #222);
+            border: 1px solid #333;
+        }
+
+        .quote-accent {
+            font-family: 'Inter', serif;
+            font-style: italic;
+        }
+
+        .contact-card {
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .contact-card:hover {
+            border-color: #0071e3;
+            background: white;
+            transform: translateY(-5px);
+        }
+        
+        #copy-toast {
+            visibility: hidden;
+            min-width: 200px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 50px;
+            padding: 12px;
+            position: fixed;
+            z-index: 200;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        #copy-toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+        @keyframes fadein { from { bottom: 0; opacity: 0; } to { bottom: 30px; opacity: 1; } }
+        @keyframes fadeout { from { bottom: 30px; opacity: 1; } to { bottom: 0; opacity: 0; } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Toast Notification -->
+    <div id="copy-toast">Copied to clipboard!</div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-[100] glass-nav border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="font-bold text-xl tracking-tighter text-black uppercase">
+                    TECH GURU <span class="text-blue-600">CANADA</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold tracking-widest uppercase opacity-70">
+                <a href="#home" class="hover:text-blue-600 transition-colors">Home</a>
+                <a href="#about-me" class="hover:text-blue-600 transition-colors">About</a>
+                <a href="#daily-drivers" class="hover:text-blue-600 transition-colors">Gaming Gear</a>
+                <a href="#protection" class="hover:text-blue-600 transition-colors">Cases</a>
+                <a href="#contact" class="hover:text-blue-600 transition-colors">Contact</a>
+                <a href="https://www.youtube.com/@TECHGURUCANADA7" target="_blank" class="text-red-600 hover:opacity-80 transition-opacity flex items-center gap-1">
+                    <i class="fa-brands fa-youtube"></i> YouTube
+                </a>
+            </div>
+
+            <button onclick="toggleMenu()" class="md:hidden text-xl">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[90] flex flex-col items-center justify-center space-y-8 text-2xl font-bold md:hidden">
+        <div class="absolute top-6 left-6 font-bold text-lg tracking-tighter uppercase">
+            TECH GURU <span class="text-blue-600">CANADA</span>
+        </div>
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#about-me" onclick="toggleMenu()">The Guru</a>
+        <a href="#daily-drivers" onclick="toggleMenu()">Gaming Gear</a>
+        <a href="#protection" onclick="toggleMenu()">Cases</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+        <a href="https://www.youtube.com/@TECHGURUCANADA7" target="_blank" onclick="toggleMenu()" class="text-red-600">YouTube</a>
+        <button onclick="toggleMenu()" class="mt-8 text-sm uppercase tracking-widest text-gray-400">Close</button>
+    </div>
+
+    <!-- Hero -->
+    <section id="home" class="relative min-h-[85vh] flex items-center justify-center pt-24 px-6">
+        <div class="text-center max-w-4xl">
+            <h2 class="text-sm font-bold tracking-widest text-blue-600 uppercase mb-6">Sehajpreet Chouhan Presents</h2>
+            <h1 class="text-5xl md:text-8xl font-bold tracking-tight leading-[1.1] mb-8 text-zinc-900">
+                Small Age. <br>Big Vision.
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-500 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                Exploring the world of technology through the eyes of an 11-year-old tech enthusiast. Welcome to 2026.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#about-me" class="w-full sm:w-auto bg-black text-white px-10 py-4 rounded-full font-medium hover:bg-zinc-800 transition-all shadow-xl shadow-gray-200 text-center">
+                    Get to Know Me
+                </a>
+                <a href="https://www.youtube.com/@TECHGURUCANADA7" target="_blank" class="w-full sm:w-auto yt-button text-white px-10 py-4 rounded-full font-medium transition-all shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-youtube"></i> Watch @TECHGURUCANADA7
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Section -->
+    <section id="about-me" class="py-24 px-6 bg-white border-t border-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-12 bento-card p-8 md:p-16">
+                <div class="w-48 h-48 md:w-64 md:h-64 profile-gradient rounded-full flex-shrink-0 flex items-center justify-center text-white shadow-2xl">
+                    <i class="fa-solid fa-user-astronaut text-7xl md:text-9xl"></i>
+                </div>
+                <div class="text-left">
+                    <span class="device-badge mb-4">Meet the Guru</span>
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6 text-zinc-900">Sehajpreet Chouhan</h2>
+                    <p class="text-xl text-gray-600 leading-relaxed mb-6">
+                        I am a proud <strong>6th Grader</strong> at <strong>Darcel Avenue Senior Public School</strong> in Mississauga, Ontario. I am a dedicated <strong>mobile gamer</strong> and tech enthusiast. I love comparing different ecosystems and sharing tech insights on my channel, <strong>TECH GURU CANADA</strong>.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-white border border-gray-200 px-6 py-3 rounded-2xl flex items-center gap-3 shadow-sm">
+                            <i class="fa-solid fa-gamepad text-orange-500"></i>
+                            <span class="font-semibold text-gray-700">Mobile Gamer</span>
+                        </div>
+                        <div class="bg-white border border-gray-200 px-6 py-3 rounded-2xl flex items-center gap-3 shadow-sm">
+                            <i class="fa-solid fa-school text-blue-500"></i>
+                            <span class="font-semibold text-gray-700">Darcel Avenue Senior Public</span>
+                        </div>
+                        <div class="bg-white border border-gray-200 px-6 py-3 rounded-2xl flex items-center gap-3 shadow-sm">
+                            <i class="fa-solid fa-location-dot text-red-500"></i>
+                            <span class="font-semibold text-gray-700">Mississauga, ON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Driver Section -->
+    <section id="daily-drivers" class="py-24 px-6 bg-[#fafafa]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">The Gaming & Performance Core</h2>
+                <p class="text-gray-500">In 2026, all my devices run perfectly and handle everything I throw at them.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- iPhone 7 Plus -->
+                <div class="bento-card p-8 flex flex-col items-center text-center group">
+                    <div class="mb-6 relative">
+                        <div class="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full scale-150 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <i class="fa-solid fa-mobile-screen-button text-7xl text-zinc-300 relative z-10"></i>
+                    </div>
+                    <span class="device-badge mb-4">Daily Driver</span>
+                    <h3 class="text-xl font-bold mb-2">iPhone 7 Plus</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Still perfectly usable in 2026. It handles all my social apps and productivity tasks without breaking a sweat.
+                    </p>
+                </div>
+
+                <!-- Google Pixel 2 XL -->
+                <div class="bento-card p-8 flex flex-col items-center text-center group">
+                    <div class="mb-6 relative">
+                        <div class="absolute inset-0 bg-orange-500/10 blur-3xl rounded-full scale-150 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <i class="fa-solid fa-mobile-button text-7xl text-zinc-300 relative z-10"></i>
+                    </div>
+                    <span class="device-badge mb-4" style="background: rgba(234, 67, 53, 0.1); color: #ea4335;">School & Speed</span>
+                    <h3 class="text-xl font-bold mb-2">Google Pixel 2 XL</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        The ultimate school companion at Darcel Avenue. Its pure Android experience remains snappy and reliable.
+                    </p>
+                </div>
+
+                <!-- iPad 5th Gen -->
+                <div class="bento-card p-8 flex flex-col items-center text-center group">
+                    <div class="mb-6 relative">
+                        <div class="absolute inset-0 bg-purple-500/10 blur-3xl rounded-full scale-150 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <i class="fa-solid fa-tablet-screen-button text-7xl text-zinc-300 relative z-10"></i>
+                    </div>
+                    <span class="device-badge mb-4" style="background: rgba(147, 51, 234, 0.1); color: #9333ea;">Gaming Hub</span>
+                    <h3 class="text-xl font-bold mb-2">iPad 5th Gen</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        My primary device for <strong>Geometry Dash</strong>. It runs every game perfectly with smooth frame rates.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 p-8 bg-zinc-900 rounded-[32px] text-white text-center">
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <div class="text-left md:max-w-xl">
+                        <h4 class="text-2xl font-bold mb-2 flex items-center gap-3">
+                            <i class="fa-solid fa-bolt text-yellow-400"></i> Performance Tested
+                        </h4>
+                        <p class="text-zinc-400 leading-relaxed">
+                            Despite being older hardware, my entire collection is optimized for 2026. Whether I'm editing for YouTube or hitting high scores in <strong>Geometry Dash</strong>, these devices remain 100% usable and powerful.
+                        </p>
+                    </div>
+                    <div class="flex-shrink-0 bg-white/10 p-6 rounded-2xl border border-white/5 backdrop-blur-sm">
+                        <div class="text-sm uppercase tracking-widest text-zinc-500 mb-1">Favorite Game</div>
+                        <div class="text-2xl font-black text-blue-400">GEOMETRY DASH</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases Section -->
+    <section id="protection" class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Protection & Cases</h2>
+                <p class="text-gray-500 max-w-2xl mx-auto">"Through the drops, they survive perfectly fine." – Keeping my main gear safe.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Moko Case -->
+                <div class="bento-card p-10 flex flex-col items-start group">
+                    <div class="flex justify-between w-full items-start mb-6">
+                        <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+                            <i class="fa-solid fa-tablet text-3xl"></i>
+                        </div>
+                        <span class="text-xl font-bold text-zinc-400">$25-30</span>
+                    </div>
+                    <span class="device-badge mb-3" style="background: rgba(0,0,0,0.05); color: #666;">iPad Case</span>
+                    <h3 class="text-2xl font-bold mb-2">Moko Durable Case</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6 text-sm">
+                        Available on Amazon. Essential for my iPad 5th Gen. It keeps the device safe while I'm gaming or working on school projects.
+                    </p>
+                    <a href="https://www.amazon.ca" target="_blank" class="text-blue-600 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                        View on Amazon <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Unicorn Beetle Case -->
+                <div class="bento-card p-10 flex flex-col items-start group">
+                    <div class="flex justify-between w-full items-start mb-6">
+                        <div class="w-16 h-16 bg-zinc-900 rounded-2xl flex items-center justify-center text-white">
+                            <i class="fa-solid fa-shield-halved text-3xl"></i>
+                        </div>
+                        <span class="text-xl font-bold text-zinc-400">$25-30</span>
+                    </div>
+                    <span class="device-badge mb-3" style="background: rgba(0,0,0,0.05); color: #666;">iPhone Case</span>
+                    <h3 class="text-2xl font-bold mb-2">Unicorn Beetle Series</h3>
+                    <p class="text-gray-500 leading-relaxed mb-6 text-sm">
+                        Available on Amazon. Legendary drop protection for my iPhone 7 Plus. Rugged, stylish, and built to withstand any accidental impact.
+                    </p>
+                    <a href="https://www.amazon.ca" target="_blank" class="text-blue-600 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                        View on Amazon <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wearables & Audio -->
+    <section id="audio" class="py-24 px-6 bg-[#fafafa]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Wearables & Audio</h2>
+                <p class="text-gray-500">Essential tech I wear every day.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Smartwatch -->
+                <div class="bento-card p-10 flex flex-col items-center text-center group">
+                    <div class="mb-6 w-32 h-32 flex items-center justify-center bg-zinc-100 rounded-full">
+                        <i class="fa-solid fa-stopwatch-20 text-5xl text-green-600"></i>
+                    </div>
+                    <span class="device-badge mb-2" style="background: rgba(22, 163, 74, 0.1); color: #16a34a;">Smartwatch</span>
+                    <h3 class="text-xl font-bold mb-2">Apex Fit</h3>
+                    <p class="text-gray-500 text-sm">
+                        Tracking health metrics and notifications at a glance. A versatile wearable for my active lifestyle.
+                    </p>
+                </div>
+
+                <!-- Airpods Pro -->
+                <div class="bento-card p-10 flex flex-col items-center text-center group">
+                    <div class="mb-6 w-32 h-32 flex items-center justify-center bg-white border border-gray-100 rounded-full shadow-sm">
+                        <i class="fa-solid fa-headphones-simple text-5xl text-blue-500"></i>
+                    </div>
+                    <span class="device-badge mb-2">In-Ear Audio</span>
+                    <h3 class="text-xl font-bold mb-2">AirPods Pro (2nd Gen)</h3>
+                    <p class="text-gray-500 text-sm">
+                        Unmatched Noise Cancellation. My choice for mobility and seamless device switching.
+                    </p>
+                </div>
+
+                <!-- Korskr -->
+                <div class="bento-card p-10 flex flex-col items-center text-center group">
+                    <div class="mb-6 w-32 h-32 flex items-center justify-center bg-zinc-900 rounded-full">
+                        <i class="fa-solid fa-headphones text-5xl text-white"></i>
+                    </div>
+                    <span class="device-badge mb-2">Over-Ear Audio</span>
+                    <h3 class="text-xl font-bold mb-2">Korskr Wireless</h3>
+                    <p class="text-g
